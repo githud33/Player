@@ -556,7 +556,7 @@ rect.height * 0.8: ผมตั้งไว้ว่า พื้นที่ล
 
    ==========================================================  */
 
-
+/* (💬👇ซับไตเติล)
 // =============================================================================
 // =============================================================================
 //  👁‍🗨ลองใช้โค้ดชุดใหม่
@@ -615,38 +615,9 @@ rect.height * 0.8: ผมตั้งไว้ว่า พื้นที่ล
         });
     });
 })();
+/*(💬👆ซับไตเติล)*/
 
-// 👇(<track>) 📃(ซับไตเติล) kang1502 vtt ก่อนหน้านี้อยู่ในไฟล์  (domain/kang15022519)
-// ==========================================================================
-// ==========================================================================
-//  💬 (<track>) แบบใส่โดเมนเต็มได้ และไม่ต้องใส่โดเมนข้างหน้า
-(function() {
-    var config = {
-        old: "https://raw.githubusercontent.com/kang1502/subtitle/refs/heads/main/",
-        new: "https://cdn.jsdelivr.net/gh/kang1502/subtitle@main/"
-    //    new: "https://kang1502.github.io/subtitle/"        
-    };
-
-    function convertSubtitle(url) {
-        if (!url) return url;
-        var trimmed = url.trim();
-        // กรณีลิงก์สั้น -> เติมโดเมน jsDelivr
-        if (!trimmed.startsWith('http')) return config.new + trimmed;
-        // กรณีลิงก์ยาว GitHub Raw -> สับร่างเปลี่ยนเป็น jsDelivr
-        if (trimmed.includes(config.old)) return trimmed.replace(config.old, config.new);
-        return trimmed;
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-        // 💬 จัดการแท็กซับไตเติล <track>
-        document.querySelectorAll('track').forEach(function(track) {
-            var s = track.getAttribute('src');
-            if (s) track.setAttribute('src', convertSubtitle(s));
-        });
-    });
-})();
-
-// 👆=============================================================================
+// =============================================================================
 // =============================================================================
 //   📺doogoodseries🟡
 //   🎬 ส่วนที่ 3: สำหรับไฟล์วิดีโอ (<source>) เท่านั้น (เน้นปลอดภัย วิดีโอไม่ค้าง) ชิ้นส่วนนี้คุมเฉพาะตัวไฟล์หนัง .m3u8 หรือ .mp4
