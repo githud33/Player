@@ -788,4 +788,44 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
 })();
 // =======================================================
 // =======================================================
+/*****
+// 📱หมุนหน้าจออัตโนมัติ
+  document.addEventListener('DOMContentLoaded', function () {
+    async function lockLandscape() {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (err) {
+        // ข้ามเมื่อเบราว์เซอร์หรืออุปกรณ์ไม่รองรับ (เช่น iOS)
+      }
+    }
 
+    function unlockOrientation() {
+      try {
+        if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+          screen.orientation.unlock();
+        }
+      } catch (err) {}
+    }
+
+    // ดักจับการเข้า/ออกโหมดเต็มจอในระดับเอกสาร (รองรับทุกวิดีโอบนหน้า)
+    document.addEventListener('fullscreenchange', function () {
+      if (document.fullscreenElement) {
+        lockLandscape();
+      } else {
+        unlockOrientation();
+      }
+    });
+
+    // ดักจับ event ของวิดีโอทุกตัวบนหน้า (ทั้งที่มีและไม่มี .plyr-crop)
+    const allVideos = document.querySelectorAll('video');
+    allVideos.forEach(function (video) {
+      video.addEventListener('enterfullscreen', lockLandscape);
+      video.addEventListener('exitfullscreen', unlockOrientation);
+      video.addEventListener('webkitbeginfullscreen', lockLandscape);
+      video.addEventListener('webkitendfullscreen', unlockOrientation);
+    });
+  });
+// =======================================================
+/*****/
