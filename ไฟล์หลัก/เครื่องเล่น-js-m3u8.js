@@ -788,8 +788,8 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
 })();
 // =======================================================
 // =======================================================
-
-
+/*****
+// 📱หมุนหน้าจออัตโนมัติ
   document.addEventListener('DOMContentLoaded', function () {
     async function lockLandscape() {
       try {
@@ -827,6 +827,5 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
       video.addEventListener('webkitendfullscreen', unlockOrientation);
     });
   });
-
-
-
+// =======================================================
+/*****/
