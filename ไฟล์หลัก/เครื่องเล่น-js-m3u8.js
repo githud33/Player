@@ -788,8 +788,8 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
 })();
 // =======================================================
 // =======================================================
-/*****
-// 📱หมุนหน้าจออัตโนมัติ
+/*****/
+// 📱หมุนหน้าจอวีดีโออัตโนมัติ
   document.addEventListener('DOMContentLoaded', function () {
     async function lockLandscape() {
       try {
