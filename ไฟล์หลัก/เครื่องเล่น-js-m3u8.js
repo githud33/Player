@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         iconUrl: 'https://assets.mediadelivery.net/plyr/3.7.3.2/plyr.svg',
         captions: { active: false, language: '', update: true },
         controls: [
-            'play-large', 'play', 'rewind', 'fast-forward', 'progress', 'current-time', 'duration', 'mute', 'volume', 'captions', 'settings', 'pip', 'fullscreen'
+            'play-large', 'play', 'rewind', 'fast-forward', 'progress', 'current-time', 'duration', 'mute', 'volume', 'captions', 'settings', /*'pip',*/ 'fullscreen'
         ],
         settings: ['quality', 'audioTrack', 'captions', 'speed', 'loop'],
        // settings: ['captions', 'quality', 'speed', 'loop', 'audioTrack'],
