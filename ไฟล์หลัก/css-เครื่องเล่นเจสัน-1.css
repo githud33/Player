@@ -19,7 +19,7 @@
     --plyr-video-background: transparent; 
     --plyr-captions-background: rgba(0, 0, 0, 0.0); /* 🖤 👈 [ปรับพื้นหลังซับ] 0.0 คือโปร่งใส ไม่มีกรอบดำขอบซับ */
     --plyr-captions-text-color: #fff;               /* ⚪ 👈 [ปรับสีอักษรซับ] มาตรฐานคือสีขาว */
-    --plyr-font-weight-regular: 600;                /* 👈 ความหนาของตัวอักษรซับไตเติลทั่วไป */
+    --plyr-font-weight-regular: 500;        /* ตัวเดิม 600 */  /* 👈 ความหนาของตัวอักษรซับไตเติลทั่วไป */
     --plyr-font-weight-bold: 600;                   /* 👈 ความหนาของตัวอักษรซับตัวหนา */
     --plyr-font-family: 'arial';                    /* 👈 รูปแบบฟอนต์หลักของเครื่องเล่น */
     --webkit-text-track-display: none;
@@ -536,3 +536,9 @@ body {
     visibility: hidden !important;
 }
 /* ========================================================================= */
+/* ให้ซับโพร่ขึนเลยไมต้องใหล */
+.plyr__captions {
+    transition: none !important;
+    animation: none !important;
+}
+
