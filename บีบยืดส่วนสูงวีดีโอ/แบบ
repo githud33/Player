@@ -1,0 +1,78 @@
+<style>
+/* กำหนดสัดส่วนแค่ตรงนี้จุดเดียวครับ (อยากเปลี่ยนเป็น 800, 804, 960 ก็แก้แค่เลข --h) */
+.plyr-crop.plyr-squeeze {
+  --w: 1920;
+  --h: 816;
+}
+
+/* 1. โหมดปกติ (คอมและมือถือ): ดึงค่าจาก --w และ --h มาใช้ */
+.plyr-crop.plyr-squeeze .plyr:not(:fullscreen):not(:-webkit-full-screen):not(.plyr--fullscreen-active):not(.plyr--fullscreen-fallback) {
+  aspect-ratio: var(--w) / var(--h) !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+
+.plyr-crop.plyr-squeeze .plyr:not(:fullscreen):not(:-webkit-full-screen):not(.plyr--fullscreen-active):not(.plyr--fullscreen-fallback) .plyr__video-wrapper,
+.plyr-crop.plyr-squeeze .plyr:not(:fullscreen):not(:-webkit-full-screen):not(.plyr--fullscreen-active):not(.plyr--fullscreen-fallback) video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  object-position: center center !important;
+}
+
+/* 2. เต็มจอบนคอม: ให้ CSS คำนวณค่า scaleY ให้อัตโนมัติจากเลข --w และ --h */
+@media (hover: hover) and (pointer: fine) {
+  .plyr-crop.plyr-squeeze .plyr:fullscreen .plyr__video-wrapper,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen .plyr__video-wrapper,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-active .plyr__video-wrapper,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback .plyr__video-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .plyr-crop.plyr-squeeze .plyr:fullscreen video,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-active video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+    /* คำนวณเองอัตโนมัติ (16/9) ÷ (ความกว้าง/ความสูง) */
+    transform: scaleY(calc((16 / 9) / (var(--w) / var(--h)))) !important;
+    transform-origin: center center !important;
+  }
+}
+
+/* 3. เต็มจอแนวนอนบนมือถือ: กันการบีบซ้ำจนเกิดแถบดำ */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .plyr-crop.plyr-squeeze .plyr:fullscreen video,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-active video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback video {
+    transform: none !important;
+    object-fit: fill !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+</style>
+
+<div class="plyr-crop plyr-squeeze">
+
+  <div class="plyr-crop plyr-squeeze" style="--w: 1920; --h: 800;">
+
+<div class="plyr-crop plyr-squeeze" style="--w: 1920; --h: 804;">
+
+<div class="plyr-crop plyr-squeeze" style="--w: 1920; --h: 960;">
+
+  
+
