@@ -1,0 +1,60 @@
+/* <style>1 . โหมดปกติ (คอมและมือถือ) */
+.plyr-crop.plyr-squeeze .plyr:not(:fullscreen):not(:-webkit-full-screen):not(.plyr--fullscreen-active):not(.plyr--fullscreen-fallback) {
+  aspect-ratio: 1920 / 816 !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+
+.plyr-crop.plyr-squeeze .plyr:not(:fullscreen):not(:-webkit-full-screen):not(.plyr--fullscreen-active):not(.plyr--fullscreen-fallback) .plyr__video-wrapper,
+.plyr-crop.plyr-squeeze .plyr:not(:fullscreen):not(:-webkit-full-screen):not(.plyr--fullscreen-active):not(.plyr--fullscreen-fallback) video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  object-position: center center !important;
+}
+
+/* 2. เต็มจอบนคอม: คงการบีบ 21:9 ตามที่ใช้งานได้แล้ว */
+@media (hover: hover) and (pointer: fine) {
+  .plyr-crop.plyr-squeeze .plyr:fullscreen .plyr__video-wrapper,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen .plyr__video-wrapper,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-active .plyr__video-wrapper,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback .plyr__video-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .plyr-crop.plyr-squeeze .plyr:fullscreen video,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-active video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+    transform: scaleY(0.755) !important;
+    transform-origin: center center !important;
+  }
+}
+
+/* 3. เต็มจอแนวนอนบนมือถือ: กันการบีบซ้ำจนเกิดแถบดำ */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .plyr-crop.plyr-squeeze .plyr:fullscreen video,
+  .plyr-crop.plyr-squeeze .plyr:-webkit-full-screen video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-active video,
+  .plyr-crop.plyr-squeeze .plyr--fullscreen-fallback video {
+    transform: none !important;
+    object-fit: fill !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+/* </style> */
