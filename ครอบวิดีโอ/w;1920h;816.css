@@ -57,4 +57,9 @@
   object-fit: cover !important;
   object-position: center;
 }
-/*</style>*/
+/* 🎁 แถม: ถ้าแต่ละวิดีโออยากได้สัดส่วนไม่เหมือนกัน
+ไม่ต้องแก้ CSS เลย ไปใส่ตัวเลขที่ div ของวิดีโอนั้นได้ตรงๆ:
+<div class="plyr-crop" style="--crop-h: 816;">
+  ... วิดีโอ ...
+</div>
+*/
