@@ -1,4 +1,4 @@
-<style>
+/*<style>*/
 /* 1. ตอนดูปกติ: ล็อกกรอบ 1920:816 แล้วครอปวิดีโอให้พอดี */
 .plyr-crop .plyr {
   aspect-ratio: 1920 / 816;   /* 👈 แก้จุดที่ 1 */
@@ -49,4 +49,4 @@
   object-fit: cover !important;
   object-position: center;
 }
-</style>
+/*</style>*/
