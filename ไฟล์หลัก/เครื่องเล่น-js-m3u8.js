@@ -1,5 +1,5 @@
 // ==========================================
-//  แก้ 26 มิถุนายน 69
+//  แก้ 20 ธันวาคม 2569
 // ✅แก้ไขสมบูรณ์แล้ว✔MP4-MKV-M3U8 (เวอร์ชันแก้ไขบั๊กจำไม่แม่นลิงก์ Token เปลี่ยน)แก้ไขสมบูรณ์แล้ว.js
 //  https://github.com/githud33/copy/blob/main/videoโค้ดหลักใช้งาน   
 // ==========================================
@@ -136,7 +136,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     var defaultOptions = {
         storage: { enabled: true, key: 'plyr--lib-107152' },
-        fullscreen: { enabled: true, fallback: true, iosNative: true },
+        fullscreen: { enabled: true, fallback: true, iosNative: false },
+		playsinline: true,
         iconUrl: 'https://assets.mediadelivery.net/plyr/3.7.3.2/plyr.svg',
         captions: { active: false, language: '', update: true },
         controls: [
