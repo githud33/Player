@@ -1,0 +1,60 @@
+/*<style>*/
+/* ==========================================
+   ⭐ แก้สัดส่วนตรงนี้ที่เดียวพอ ⭐
+   --crop-w = ความกว้าง, --crop-h = ความสูง
+   ========================================== */
+.plyr-crop {
+  --crop-w: 1920;
+  --crop-h: 816;
+}
+
+/* 1. ตอนดูปกติ: ล็อกกรอบตามสัดส่วนด้านบน แล้วครอปวิดีโอให้พอดี */
+.plyr-crop .plyr {
+  aspect-ratio: var(--crop-w) / var(--crop-h);
+  width: 100%;
+  max-height: calc(var(--crop-h) * 1px);
+  overflow: hidden;
+}
+
+.plyr-crop .plyr video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 2. ตอนเต็มจอ: ให้กรอบขยายเต็มจอ พื้นหลังสีดำ */
+.plyr-crop .plyr.plyr--fullscreen-fallback,
+.plyr-crop .plyr:fullscreen,
+.plyr-crop .plyr:-webkit-full-screen {
+  aspect-ratio: auto !important;
+  max-height: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #000;
+}
+
+/* 3. ตอนเต็มจอ: จัดวิดีโอให้อยู่กึ่งกลางจอ */
+.plyr-crop .plyr--fullscreen-fallback .plyr__video-wrapper,
+.plyr-crop .plyr:fullscreen .plyr__video-wrapper,
+.plyr-crop .plyr:-webkit-full-screen .plyr__video-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+/* 4. ตอนเต็มจอ: ล็อกวิดีโอตามสัดส่วนเดียวกัน (คำนวณอัตโนมัติ) */
+.plyr-crop .plyr--fullscreen-fallback video,
+.plyr-crop .plyr:fullscreen video,
+.plyr-crop .plyr:-webkit-full-screen video {
+  position: static !important;
+  width: min(100vw, calc(100vh * var(--crop-w) / var(--crop-h))) !important;
+  height: min(calc(100vw * var(--crop-h) / var(--crop-w)), 100vh) !important;
+  object-fit: cover !important;
+  object-position: center;
+}
+/*</style>*/
