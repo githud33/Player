@@ -142,7 +142,8 @@ body {
    /* background-color: black; /* */
    /* background-image: url("https://cdn.pixabay.com/photo/2016/07/08/15/44/banner-1504653_1280.png");  /* */
    /* background-image: url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png"); /**/
-    background-image: url("https://i.pinimg.com/originals/b8/28/53/b8285330723c032f8d5541b824a6eadb.gif");	
+   /* background-image: url("https://i.pinimg.com/originals/b8/28/53/b8285330723c032f8d5541b824a6eadb.gif");	/**/
+    background-image: url("https://img.pikbest.com/back_our/bg/20200108/bg/dd859d581621c.png!bw800");	
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
