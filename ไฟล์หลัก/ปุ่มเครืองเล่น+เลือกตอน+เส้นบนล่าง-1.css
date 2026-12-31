@@ -1,4 +1,12 @@
- .per_ss { 
+/* ปิดสีพื้นหลังของเนื้อหาบทความทั้งหมด */
+.post-body, 
+.post-body * {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+
+.per_ss { 
    display: none; /* ❌❌❌ตัวข้อความในกล่องเส้นล่างของเก่า อยู่ในโค้ดหลังบ้าน blogger ปิดเลิกใช้งาน❌❌❌ */
      } /* ❌❌ */
 
