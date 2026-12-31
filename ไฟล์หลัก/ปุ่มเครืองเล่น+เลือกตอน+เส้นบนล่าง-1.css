@@ -139,8 +139,12 @@
      } /* 🟢🟢🟢🟢ช่องว่าง2🟢🟢🟢🟢 */
 
 body {
-    background-color: black; /* */
+   /* background-color: black; /* */
    /* background-image: url("https://cdn.pixabay.com/photo/2016/07/08/15/44/banner-1504653_1280.png");  /* */
+    background-image: url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     }
 
 
