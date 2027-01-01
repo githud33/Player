@@ -835,50 +835,78 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
 /* ============================================
    🚨ระบบจำปุ่มที่กด (จำตาม URL ปลายทาง)
    ============================================ */
+/* ============================================
+   ระบบจำปุ่มที่กด (เวอร์ชันแก้ปัญหาสีผิดปุ่ม / สีไม่ขึ้น)
+   ============================================ */
 function setupEpMemory() {
-  /* ✏️ ชื่อสำหรับเก็บข้อมูล
-     ตอนนี้ตั้งให้แยกตามที่อยู่หน้าเว็บอัตโนมัติ ทุกหน้าใช้โค้ดชุดเดียวกันได้
-     ถ้าอยากตั้งเอง เปลี่ยนเป็นข้อความธรรมดา เช่น 'ep_history_เรื่องA' */
-  var KEY = 'ep_history_' + location.pathname;
+  /* ✏️ ชื่อสำหรับเก็บข้อมูล (แยกตามหน้าเว็บอัตโนมัติ)
+     ตั้งชื่อใหม่แล้ว ข้อมูลเก่าจะไม่ปนกับอันนี้
+     ถ้าหน้าเดียวกันมีหลายชุด/หลายเรื่อง ให้เปลี่ยนเป็นชื่อเอง เช่น 'epmem2_เรื่องA' */
+  var KEY = 'epmem2_' + location.pathname;
 
   var box = document.querySelector('.myDiv');
-  if (!box) return;                    /* หน้านี้ไม่มีกล่องปุ่ม ก็ข้ามไป ไม่ error */
-  var buttons = box.querySelectorAll('input.Button');
+  if (!box) return;                        /* หน้านี้ไม่มีกล่องปุ่ม ก็ข้าม */
+  if (box.dataset.epMemory) return;        /* กันไม่ให้ทำงานซ้ำสองรอบ */
+  box.dataset.epMemory = '1';
 
-  /* ---- ฟังก์ชันหา URL ของปุ่ม ---- */
+  /* ---- หา URL ของปุ่ม ---- */
   function getUrl(b) {
-    /* วิธีที่ 1: ถ้าปุ่มมี data-url ใช้ค่านั้น */
     if (b.dataset.url) return b.dataset.url.trim();
-
-    /* วิธีที่ 2: ดึงจาก onclick="window.location.href='URL'" */
     var code = b.getAttribute('onclick') || '';
-    var m = code.match(/['"]([^'"]+)['"]/);   /* เอาข้อความในเครื่องหมายคำพูดตัวแรก */
+    var m = code.match(/['"]([^'"]+)['"]/);
     if (m) return m[1].trim();
-
-    /* วิธีสำรอง: หา URL ไม่เจอ ใช้ข้อความบนปุ่มแทน */
-    return b.value.trim();
+    return '';
   }
 
-  /* อ่านข้อมูลที่เคยบันทึกไว้ */
-  var data;
-  try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { data = {}; }
-  data.visited = data.visited || [];
+  /* ---- ตัวระบุปุ่ม = ข้อความบนปุ่ม + URL (กันปุ่มที่ URL ซ้ำกันปนกัน) ---- */
+  function getId(b) {
+    return b.value.trim() + '|' + getUrl(b);
+  }
 
-  /* ใส่สีให้ปุ่มตามข้อมูลที่จำไว้ */
-  buttons.forEach(function (b) {
-    var id = getUrl(b);
-    b.classList.toggle('visited', data.visited.indexOf(id) > -1);
-    b.classList.toggle('current', data.last === id);
+  /* ---- อ่าน/เขียนความจำ (อ่านสดทุกครั้ง) ---- */
+  function load() {
+    var d;
+    try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
+    d.visited = d.visited || [];
+    return d;
+  }
+  function save(d) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  /* ---- ใส่สีให้ปุ่มทั้งหมดตามความจำ ---- */
+  function paint() {
+    var d = load();
+    box.querySelectorAll('input.Button').forEach(function (b) {
+      var id = getId(b);
+      b.classList.toggle('visited', d.visited.indexOf(id) > -1);
+      b.classList.toggle('current', d.last === id);
+    });
+  }
+
+  /* ---- ตอนกดปุ่ม: บันทึก + เปลี่ยนสีทันที ---- */
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('input.Button');
+    if (!b) return;
+    var d = load();
+    var id = getId(b);
+    d.last = id;
+    if (d.visited.indexOf(id) < 0) d.visited.push(id);
+    save(d);
+    paint();
   });
 
-  /* ตอนกดปุ่ม ให้บันทึกไว้ก่อนเปลี่ยนหน้า */
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = getUrl(b);
-      data.last = id;
-      if (data.visited.indexOf(id) < 0) data.visited.push(id);
-      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
-    });
+  /* ---- ใส่สีตอนเริ่ม และใส่ใหม่เมื่อสถานการณ์เปลี่ยน ---- */
+  paint();
+  setTimeout(paint, 500);                  /* เผื่อสคริปต์อื่นใส่ URL ช้ากว่า */
+  window.addEventListener('pageshow', paint);  /* กดย้อนกลับมาแล้วสีต้องอัปเดต */
+
+  /* ถ้าสคริปต์อื่นสร้างปุ่ม/เปลี่ยน URL ทีหลัง ให้ใส่สีใหม่เอง */
+  new MutationObserver(paint).observe(box, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['onclick', 'data-url', 'value']
   });
 }
 
