@@ -140,12 +140,12 @@
      } /* 🟢🟢🟢🟢ช่องว่าง2🟢🟢🟢🟢 */
 
 body {
-   /* background-color: #06092a; /* black*/
-    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.97)), url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png");  /* */
+    background-color: #06092a; /* black*/
+   /* background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.97)), url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png");  /* */
    /* background-image: url("https://cdn.pixabay.com/photo/2016/07/08/15/44/banner-1504653_1280.png");  /* */
    /* background-image: url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png"); /**/
    /* background-image: url("https://i.pinimg.com/originals/b8/28/53/b8285330723c032f8d5541b824a6eadb.gif");	/**/
-    background-size: cover;
+   /* background-size: cover;
     background-position: center;
     background-attachment: fixed; /**/
     }
@@ -345,7 +345,7 @@ body {
       --btn-width: 80px;  /* 89px */
 
       /* ✏️ ระยะห่างระหว่างปุ่ม (0px = ติดกันสนิท) */
-      --btn-gap: 1px;  /* 3px */
+      --btn-gap: 3px;  /* 3px */
 
       border: 1px outset #486285;   /* ขอบกล่องใหญ่: ความหนา / ลักษณะ / สี */
       background-color: #28272e;    /* สีพื้นหลังของกล่อง */
