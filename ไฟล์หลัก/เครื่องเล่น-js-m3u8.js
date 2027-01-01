@@ -830,3 +830,49 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
   });
 // =======================================================
 /******/
+
+
+/* ============================================
+   🚨ระบบจำปุ่มที่กด (วางรวมในสคริปต์เดิมได้)
+   ============================================ */
+function setupEpMemory() {
+  /* ✏️ ชื่อสำหรับเก็บข้อมูล ตั้งอะไรก็ได้
+     ถ้ามีหลายเรื่อง/หลายหน้า ให้ตั้งชื่อไม่ซ้ำกัน เช่น 'ep_เรื่องA' */
+  var KEY = 'ep_history_myseries';
+
+  var box = document.querySelector('.myDiv');
+  if (!box) return;                    /* ถ้าหน้านี้ไม่มีกล่องปุ่ม ก็ข้ามไป ไม่ error */
+  var buttons = box.querySelectorAll('input.Button');
+
+  /* อ่านข้อมูลที่เคยบันทึกไว้ */
+  var data;
+  try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { data = {}; }
+  data.visited = data.visited || [];
+
+  /* ใส่สีให้ปุ่มตามข้อมูลที่จำไว้ */
+  buttons.forEach(function (b) {
+    var id = b.value.trim();
+    b.classList.toggle('visited', data.visited.indexOf(id) > -1);
+    b.classList.toggle('current', data.last === id);
+  });
+
+  /* ตอนกดปุ่ม ให้บันทึกไว้ก่อนเปลี่ยนหน้า */
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.value.trim();
+      data.last = id;
+      if (data.visited.indexOf(id) < 0) data.visited.push(id);
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    });
+  });
+}
+
+/* ตัวรอ: ถ้าหน้ายังโหลดไม่เสร็จ ให้รอก่อน / ถ้าเสร็จแล้วก็รันเลย */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupEpMemory);
+} else {
+  setupEpMemory();
+}
+/* ============================================
+🚨
+ ============================================ */
