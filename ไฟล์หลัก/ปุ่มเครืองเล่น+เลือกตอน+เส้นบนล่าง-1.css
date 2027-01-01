@@ -140,12 +140,12 @@
      } /* 🟢🟢🟢🟢ช่องว่าง2🟢🟢🟢🟢 */
 
 body {
-    background-color: #06092a; /* black*/
-   /* background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.97)), url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png");  /* */
+   /* background-color: black; /* */
+    background: linear-gradient(180deg in oklch, oklch(14.18% 0.0229 268.45) 0.0%, oklch(14.04% 0.0230 267.66) 3.2%, oklch(13.86% 0.0233 266.55) 6.5%, oklch(13.64% 0.0236 265.18) 9.7%, oklch(13.39% 0.0240 263.61) 12.9%, oklch(13.12% 0.0244 261.90) 16.1%, oklch(12.83% 0.0248 260.09) 19.4%, oklch(12.53% 0.0252 258.26) 22.6%, oklch(12.23% 0.0257 256.44) 25.8%, oklch(11.94% 0.0260 254.72) 29.0%, oklch(11.66% 0.0263 253.13) 32.3%, oklch(11.39% 0.0266 251.73) 35.5%, oklch(11.16% 0.0267 250.59) 38.7%, oklch(10.95% 0.0267 249.77) 41.9%, oklch(10.79% 0.0266 249.31) 45.2%, oklch(10.67% 0.0264 249.27) 48.4%, oklch(10.60% 0.0259 249.72) 51.6%, oklch(10.59% 0.0253 250.69) 54.8%, oklch(10.61% 0.0245 252.13) 58.1%, oklch(10.67% 0.0235 253.97) 61.3%, oklch(10.76% 0.0223 256.13) 64.5%, oklch(10.87% 0.0211 258.56) 67.7%, oklch(11.01% 0.0198 261.18) 71.0%, oklch(11.16% 0.0185 263.92) 74.2%, oklch(11.31% 0.0171 266.72) 77.4%, oklch(11.47% 0.0158 269.51) 80.6%, oklch(11.63% 0.0145 272.22) 83.9%, oklch(11.78% 0.0132 274.78) 87.1%, oklch(11.92% 0.0121 277.13) 90.3%, oklch(12.04% 0.0111 279.19) 93.5%, oklch(12.14% 0.0103 280.90) 96.8%, oklch(12.20% 0.0096 282.19) 100.0%);  /* */
    /* background-image: url("https://cdn.pixabay.com/photo/2016/07/08/15/44/banner-1504653_1280.png");  /* */
    /* background-image: url("https://cdn.jsdelivr.net/gh/mey2015/image@main/uploads/Image_70.png"); /**/
    /* background-image: url("https://i.pinimg.com/originals/b8/28/53/b8285330723c032f8d5541b824a6eadb.gif");	/**/
-   /* background-size: cover;
+    background-size: cover;
     background-position: center;
     background-attachment: fixed; /**/
     }
