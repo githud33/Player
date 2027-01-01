@@ -836,38 +836,49 @@ var myDomain = "https://cdn.jsdelivr.net/gh/kang1502/Series@main/";
    🚨ระบบจำปุ่มที่กด (จำตาม URL ปลายทาง)
    ============================================ */
 /* ============================================
-   ระบบจำปุ่มที่กด (เวอร์ชันแก้ปัญหาสีผิดปุ่ม / สีไม่ขึ้น)
+   ระบบจำปุ่มที่กด (เวอร์ชันแชร์ความจำทุกหน้า)
    ============================================ */
 function setupEpMemory() {
-  /* ✏️ ชื่อสำหรับเก็บข้อมูล (แยกตามหน้าเว็บอัตโนมัติ)
-     ตั้งชื่อใหม่แล้ว ข้อมูลเก่าจะไม่ปนกับอันนี้
-     ถ้าหน้าเดียวกันมีหลายชุด/หลายเรื่อง ให้เปลี่ยนเป็นชื่อเอง เช่น 'epmem2_เรื่องA' */
-  var KEY = 'epmem2_' + location.pathname;
+  /* ✏️ ชื่อกล่องความจำ ตายตัว ทุกหน้าใช้ร่วมกัน (ไม่ผูกกับที่อยู่หน้าเว็บแล้ว)
+     ปกติไม่ต้องแก้ ปุ่มต่างเรื่องไม่ปนกัน เพราะตัวระบุปุ่มมี URL รวมอยู่ด้วย */
+  var KEY = 'epmem3_all';
 
   var box = document.querySelector('.myDiv');
   if (!box) return;                        /* หน้านี้ไม่มีกล่องปุ่ม ก็ข้าม */
-  if (box.dataset.epMemory) return;        /* กันไม่ให้ทำงานซ้ำสองรอบ */
+  if (box.dataset.epMemory) return;        /* กันทำงานซ้ำสองรอบ */
   box.dataset.epMemory = '1';
 
-  /* ---- หา URL ของปุ่ม ---- */
+  /* ---- หา URL ของปุ่ม (แปลงเป็นลิงก์เต็ม ให้เขียนสั้นหรือยาวก็ถือว่าเป็นอันเดียวกัน) ---- */
   function getUrl(b) {
-    if (b.dataset.url) return b.dataset.url.trim();
-    var code = b.getAttribute('onclick') || '';
-    var m = code.match(/['"]([^'"]+)['"]/);
-    if (m) return m[1].trim();
-    return '';
+    var raw = '';
+    if (b.dataset.url) {
+      raw = b.dataset.url.trim();
+    } else {
+      var code = b.getAttribute('onclick') || '';
+      var m = code.match(/['"]([^'"]+)['"]/);
+      if (m) raw = m[1].trim();
+    }
+    if (!raw) return '';
+    try { return new URL(raw, location.href).href; } catch (e) { return raw; }
   }
 
-  /* ---- ตัวระบุปุ่ม = ข้อความบนปุ่ม + URL (กันปุ่มที่ URL ซ้ำกันปนกัน) ---- */
+  /* ---- ตัวระบุปุ่ม = ข้อความบนปุ่ม + URL ---- */
   function getId(b) {
     return b.value.trim() + '|' + getUrl(b);
+  }
+
+  /* ---- ตัวระบุ "ชุดตอน" = ปุ่มแรกของกล่อง (ใช้แยกตอนล่าสุดของแต่ละเรื่อง) ---- */
+  function getGroup() {
+    var first = box.querySelector('input.Button');
+    return first ? getId(first) : 'default';
   }
 
   /* ---- อ่าน/เขียนความจำ (อ่านสดทุกครั้ง) ---- */
   function load() {
     var d;
     try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
-    d.visited = d.visited || [];
+    d.visited = d.visited || [];    /* รายการตอนที่เคยกด */
+    d.lastBy = d.lastBy || {};      /* ตอนล่าสุดของแต่ละชุด */
     return d;
   }
   function save(d) {
@@ -877,10 +888,11 @@ function setupEpMemory() {
   /* ---- ใส่สีให้ปุ่มทั้งหมดตามความจำ ---- */
   function paint() {
     var d = load();
+    var last = d.lastBy[getGroup()];
     box.querySelectorAll('input.Button').forEach(function (b) {
       var id = getId(b);
       b.classList.toggle('visited', d.visited.indexOf(id) > -1);
-      b.classList.toggle('current', d.last === id);
+      b.classList.toggle('current', last === id);
     });
   }
 
@@ -890,7 +902,7 @@ function setupEpMemory() {
     if (!b) return;
     var d = load();
     var id = getId(b);
-    d.last = id;
+    d.lastBy[getGroup()] = id;
     if (d.visited.indexOf(id) < 0) d.visited.push(id);
     save(d);
     paint();
@@ -898,10 +910,9 @@ function setupEpMemory() {
 
   /* ---- ใส่สีตอนเริ่ม และใส่ใหม่เมื่อสถานการณ์เปลี่ยน ---- */
   paint();
-  setTimeout(paint, 500);                  /* เผื่อสคริปต์อื่นใส่ URL ช้ากว่า */
+  setTimeout(paint, 500);                      /* เผื่อสคริปต์อื่นใส่ URL ช้ากว่า */
   window.addEventListener('pageshow', paint);  /* กดย้อนกลับมาแล้วสีต้องอัปเดต */
 
-  /* ถ้าสคริปต์อื่นสร้างปุ่ม/เปลี่ยน URL ทีหลัง ให้ใส่สีใหม่เอง */
   new MutationObserver(paint).observe(box, {
     childList: true,
     subtree: true,
